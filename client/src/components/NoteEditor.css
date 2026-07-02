@@ -1,0 +1,43 @@
+.editor {
+  flex: 1;
+
+  padding: 30px;
+
+  display: flex;
+
+  flex-direction: column;
+}
+
+.title {
+  padding: 12px;
+
+  font-size: 24px;
+
+  margin-bottom: 20px;
+}
+
+textarea {
+  flex: 1;
+
+  padding: 15px;
+
+  resize: none;
+
+  font-size: 16px;
+
+  margin-bottom: 20px;
+}
+
+.editor button {
+  align-self: flex-end;
+
+  padding: 12px 30px;
+
+  background: #2563eb;
+
+  color: white;
+
+  border: none;
+
+  border-radius: 6px;
+}

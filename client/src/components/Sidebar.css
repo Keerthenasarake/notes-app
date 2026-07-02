@@ -1,0 +1,92 @@
+.sidebar {
+  width: 270px;
+  background: #f5f5f5;
+  border-right: 1px solid #ddd;
+  padding: 20px;
+  overflow-y: auto;
+}
+
+.new-note {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 6px;
+  background: #2563eb;
+  color: white;
+  margin-bottom: 20px;
+  cursor: pointer;
+}
+
+.sidebar input {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 20px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+.note {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  padding: 10px;
+
+  border-radius: 6px;
+
+  margin-bottom: 8px;
+
+  position: relative;
+}
+
+.note:hover {
+  background: #e9ecef;
+}
+
+.active-note {
+  background: #dbeafe;
+}
+
+.note-title {
+  cursor: pointer;
+  flex: 1;
+}
+
+.menu {
+  position: relative;
+}
+
+.menu-icon {
+  cursor: pointer;
+  font-size: 20px;
+}
+
+.dropdown {
+  position: absolute;
+
+  right: 0;
+
+  top: 28px;
+
+  width: 140px;
+
+  background: white;
+
+  border: 1px solid #ddd;
+
+  border-radius: 8px;
+
+  box-shadow: 0 5px 12px rgba(0, 0, 0, 0.15);
+
+  z-index: 100;
+}
+
+.dropdown div {
+  padding: 10px;
+
+  cursor: pointer;
+}
+
+.dropdown div:hover {
+  background: #f2f2f2;
+}
