@@ -1,6 +1,17 @@
+import { useEffect, useState } from "react";
 import "./NoteEditor.css";
 
-function NoteEditor({ selectedNote, setSelectedNote, notes, setNotes }) {
+function NoteEditor({ selectedNote, updateNote }) {
+  const [title, setTitle] = useState("");
+  const [content, setContent] = useState("");
+
+  useEffect(() => {
+    if (selectedNote) {
+      setTitle(selectedNote.title);
+      setContent(selectedNote.content);
+    }
+  }, [selectedNote]);
+
   if (!selectedNote) {
     return (
       <div className="editor">
@@ -9,40 +20,19 @@ function NoteEditor({ selectedNote, setSelectedNote, notes, setNotes }) {
     );
   }
 
-  function updateTitle(e) {
-    const value = e.target.value;
+  async function saveNote() {
+    try {
+      await updateNote({
+        ...selectedNote,
+        title,
+        content,
+      });
 
-    const updatedNotes = notes.map((note) =>
-      note.id === selectedNote.id ? { ...note, title: value } : note,
-    );
-
-    setNotes(updatedNotes);
-
-    const updatedSelected = updatedNotes.find(
-      (note) => note.id === selectedNote.id,
-    );
-
-    setSelectedNote(updatedSelected);
-  }
-
-  function updateContent(e) {
-    const value = e.target.value;
-
-    const updatedNotes = notes.map((note) =>
-      note.id === selectedNote.id ? { ...note, content: value } : note,
-    );
-
-    setNotes(updatedNotes);
-
-    const updatedSelected = updatedNotes.find(
-      (note) => note.id === selectedNote.id,
-    );
-
-    setSelectedNote(updatedSelected);
-  }
-
-  function saveNote() {
-    alert("Note Saved!");
+      alert(" Note Saved!");
+    } catch (err) {
+      console.error(err);
+      alert(" Failed to save note");
+    }
   }
 
   return (
@@ -50,13 +40,21 @@ function NoteEditor({ selectedNote, setSelectedNote, notes, setNotes }) {
       <input
         className="title"
         type="text"
-        value={selectedNote.title}
-        onChange={updateTitle}
+        value={title}
+        onChange={(e) => setTitle(e.target.value)}
+        placeholder="Title..."
       />
 
-      <textarea value={selectedNote.content} onChange={updateContent} />
+      <textarea
+        value={content}
+        onChange={(e) => setContent(e.target.value)}
+        placeholder="Write your note here..."
+      />
 
-      <button onClick={saveNote}>Save</button>
+      {/*  This works with your CSS bottom-left button */}
+      <button className="save-btn" onClick={saveNote}>
+        Save
+      </button>
     </div>
   );
 }

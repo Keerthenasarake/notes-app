@@ -1,26 +1,33 @@
 import express from "express";
-import dotenv from "dotenv";
-import cors from "cors";
-import helmet from "helmet";
-import morgan from "morgan";
-
-import healthRoute from "./routes/health.js";
-import rateLimiter from "./middleware/rateLimiter.js";
-
-dotenv.config();
+import { createProxyMiddleware } from "http-proxy-middleware";
 
 const app = express();
 
-app.use(cors());
+app.use(
+  "/api/auth",
+  createProxyMiddleware({
+    target: "http://localhost:5001",
+    changeOrigin: true,
+    pathRewrite: (path) => "/api/auth" + path,
+  }),
+);
 
-app.use(express.json());
+app.use(
+  "/notes",
+  createProxyMiddleware({
+    target: "http://localhost:5002",
+    changeOrigin: true,
+    pathRewrite: (path) => "/notes" + path,
+  }),
+);
 
-app.use(helmet());
-
-app.use(morgan("dev"));
-
-app.use(rateLimiter);
-
-app.use("/", healthRoute);
+// AI Service
+app.use(
+  "/api/ai",
+  createProxyMiddleware({
+    target: "http://localhost:5003",
+    changeOrigin: true,
+  }),
+);
 
 export default app;

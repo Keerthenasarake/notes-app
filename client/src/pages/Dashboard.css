@@ -1,5 +1,195 @@
 .dashboard-container {
   display: flex;
+  height: calc(100vh - 60px);
+  overflow: hidden;
+  background: #f5f6fa;
+}
 
-  height: calc(100vh - 70px);
+/* ===================== */
+/* SIDEBAR */
+/* ===================== */
+.sidebar {
+  width: 260px;
+  background: #fff;
+  border-right: 1px solid #e6e6e6;
+  padding: 10px;
+  overflow-y: auto;
+}
+
+.new-note {
+  width: 100%;
+  padding: 10px;
+  background: #111;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-bottom: 10px;
+}
+
+.note {
+  padding: 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+}
+
+.note:hover {
+  background: #f0f0f0;
+}
+
+.active-note {
+  background: #e8f0ff;
+}
+
+/* ===================== */
+/* EDITOR (IMPORTANT FIX) */
+/* ===================== */
+.editor {
+  flex: 1;
+  position: relative; /* 🔥 required for save button positioning */
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  overflow: hidden;
+}
+
+.editor .title {
+  font-size: 18px;
+  padding: 10px;
+  margin-bottom: 10px;
+}
+
+.editor textarea {
+  flex: 1;
+  padding: 10px;
+  font-size: 15px;
+  resize: none;
+  min-height: 0;
+}
+
+/* ===================== */
+/* SAVE BUTTON (BOTTOM LEFT FIX) */
+/* ===================== */
+.save-btn {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+
+  padding: 10px 16px;
+  background: #111;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+
+  z-index: 10;
+}
+
+/* ===================== */
+/* NAVBAR */
+/* ===================== */
+.navbar {
+  height: 60px;
+  background: #111;
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 20px;
+}
+
+.logout-btn {
+  background: red;
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+/* ===================== */
+/* AI CHAT BOX */
+/* ===================== */
+.ai-chat-box {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+
+  width: 320px;
+  height: 420px;
+
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+
+  display: flex;
+  flex-direction: column;
+
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+
+  z-index: 9999;
+  overflow: hidden;
+}
+
+.chat-header {
+  background: #111;
+  color: white;
+  padding: 10px;
+}
+
+.chat-body {
+  flex: 1;
+  padding: 10px;
+  overflow-y: auto;
+}
+
+.chat-input {
+  display: flex;
+  border-top: 1px solid #eee;
+}
+
+.chat-input input {
+  flex: 1;
+  padding: 10px;
+  border: none;
+  outline: none;
+}
+
+.chat-input button {
+  padding: 10px 15px;
+  background: #111;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+
+/* ===================== */
+/* CHAT MESSAGES */
+/* ===================== */
+.user-msg {
+  text-align: right;
+  margin: 6px 0;
+  color: #1a73e8;
+}
+
+.ai-msg {
+  text-align: left;
+  margin: 6px 0;
+  color: #0f9d58;
+}
+
+/* ===================== */
+/* RESPONSIVE */
+/* ===================== */
+@media (max-width: 768px) {
+  .sidebar {
+    width: 200px;
+  }
+
+  .ai-chat-box {
+    width: 280px;
+    height: 380px;
+  }
 }
