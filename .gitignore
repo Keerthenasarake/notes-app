@@ -1,5 +1,35 @@
+# Dependency directories
+node_modules/
 **/node_modules/
+
+# Environment files
+.env
+.env.*
+!.env.example
 **/.env
+
+# Build outputs
 dist/
 build/
+build/Release
+.next
+out
+.nuxt
+.output
+.vuepress/dist
+**/.vitepress/dist
+
+# Logs and coverage
+logs
+*.log
 coverage/
+*.lcov
+.nyc_output
+
+# Caches and tools
+.cache
+.parcel-cache
+.svelte-kit/
+.docusaurus
+.vite/
+.vscode-test
